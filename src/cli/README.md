@@ -1,16 +1,16 @@
-v3d-cli — Vault3D Command-Line Interface & Package Manager
+# v3d-cli — Vault3D Command-Line Interface & Package Manager
 
 The official Go CLI for Vault3D, built with Cobra and Viper for content-addressed 3D asset versioning and declarative game repository package hydration.
 v3d connects local 3D artist workstations, headless DCC pipelines (Blender/Unreal/Godot), CI/CD runners, and Git game repositories to your Vault3D Rust Engine (/proto/v1) and Grit Web Portal (/api/v1).
 
-Core Capabilities
+## Core Capabilities
 
-• 3D Asset Version Control: Familiar Git-like workflow (init, add, mv, rm, commit, push, pull) powered by FastCDC variable chunking, BLAKE3 content addressing, and zstd streaming compression.
-• Declarative Game Repo Package Manager (vault3d.toml → v3d-assets/): Keep heavy 3D binaries out of your game's Git history. Declare remote Vault3D namespaces, asset paths, or AssetCategory filters in vault3d.toml and run v3d sync to deterministically hydrate v3d-assets/ on Git checkout, build, or CI runs.
-• Pessimistic Binary File Locking: Server-enforced locks (v3d lock / v3d unlock) prevent unmergeable binary collisions on .blend, .fbx, .uasset, and .exr files.
-• Cross-OS Path Hygiene & Machine-Readable Output: Enforces POSIX path normalization and cross-platform filename safety via pathologize, while supporting --json output across all commands for CI pipelines and AI agents.
+* 3D Asset Version Control: Familiar Git-like workflow (init, add, mv, rm, commit, push, pull) powered by FastCDC variable chunking, BLAKE3 content addressing, and zstd streaming compression.
+* Declarative Game Repo Package Manager (vault3d.toml → v3d-assets/): Keep heavy 3D binaries out of your game's Git history. Declare remote Vault3D namespaces, asset paths, or AssetCategory filters in vault3d.toml and run v3d sync to deterministically hydrate v3d-assets/ on Git checkout, build, or CI runs.
+* Pessimistic Binary File Locking: Server-enforced locks (v3d lock / v3d unlock) prevent unmergeable binary collisions on .blend, .fbx, .uasset, and .exr files.
+* Cross-OS Path Hygiene & Machine-Readable Output: Enforces POSIX path normalization and cross-platform filename safety via pathologize, while supporting --json output across all commands for CI pipelines and AI agents.
 
-Architecture & Directory Structure
+## Architecture & Directory Structure
 
 text
 cli/
