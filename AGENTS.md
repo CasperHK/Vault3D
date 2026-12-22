@@ -37,6 +37,10 @@ This file defines architecture rules, coding standards, and verification workflo
 
 5. **AI Agent Branch Isolation:**
    - Endpoints under `/mcp/v1` must default write operations (`commit_asset`) to `ai/{agent_id}/{task_id}` branches unless explicitly authorized by a human-scoped token. Never bypass pessimistic file locks (`file_locks` table) during checkout or commit.
+6. **Declarative Game Repo Hydration (`vault3d.toml` → `v3d-assets/`):**
+   - External game repositories must **never** commit binary 3D models directly to Git. Instead, they commit only a lightweight manifest (`vault3d.toml` and `vault3d.lock`) specifying the Vault3D host URL, asset paths, and pinned commit hashes, while keeping `v3d-assets/` gitignored.
+   - The `v3d sync` command (`crates/vault3d-cli`) must hydrate `v3d-assets/` deterministically by fetching only missing FastCDC chunks via `/proto/v1`, verifying `BLAKE3` hashes, and supporting automated triggers (Git `post-checkout` hooks, engine build scripts, and CI caches).
+
 
 ---
 
@@ -102,3 +106,5 @@ npm run build   # Must pass `tsc` type-checking and Vite bundle build
 - `crates/vault3d-server/src/mcp/` — `/mcp/v1` AI agent tools (`search_assets`, `inspect_asset`, `checkout_asset`, `commit_asset`).
 - `crates/vault3d-server/src/api/` — REST JSON endpoints consumed by the React frontend.
 - `web/src/components/Viewport3D.tsx` — Three.js `WebGPURenderer` & TSL diff viewer.
+- `crates/vault3d-cli/src/manifest.rs` — Parser for `vault3d.toml` / `vault3d.lock` and `v3d sync` / `v3d link` hydration into `v3d-assets/`.
+
