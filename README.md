@@ -8,6 +8,7 @@ Vault3D combines a standalone binary sync protocol (`add`, `edit`, `delete`, `pu
 
 
 ![Interface](./assets/interface.jpg)
+![Administrator Page](./assets/admin-page.jpg)
 
 ---
 
