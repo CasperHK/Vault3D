@@ -12,7 +12,7 @@ v3d connects local 3D artist workstations, headless DCC pipelines (Blender/Unrea
 
 ## Architecture & Directory Structure
 
-text
+```text
 cli/
 ├── go.mod                          # Go module (spf13/cobra, spf13/viper, zeebo/blake3, klauspost/compress)
 ├── main.go                         # Entrypoint propagating cmd.Context() for cancellation & tracing
@@ -34,29 +34,29 @@ cli/
     ├── manifest/                   # vault3d.toml & vault3d.lock parser, freeze, and diff resolver
     ├── store/                      # Local BoltDB/SQLite staging index & global chunk cache (~/.cache/vault3d)
     └── client/                     # HTTP/2 client for Rust Salvo (/proto/v1) & Grit Portal (/api/v1)
-請謹慎使用程式碼。
+```
 
-Installation
+## Installation
 
 
 From Source (Go 1.23+)
 
-bash
+```bash
 cd cli
 go install .
-請謹慎使用程式碼。
+```
 
-Verify Installation & Shell Completions
+## Verify Installation & Shell Completions
 
-bash
+```bash
 v3d --version
 
 # Generate shell completions via Cobra
 v3d completion zsh > "${fpath[1]}/_v3d"   # Zsh
 v3d completion bash > /etc/bash_completion.d/v3d   # Bash
-請謹慎使用程式碼。
+```
 
-Configuration Precedence (Viper)
+## Configuration Precedence (Viper)
 
 v3d resolves settings using standard cli.style precedence order (highest to lowest):
 1. Command-line flags (e.g., --host, --token, --json)
@@ -64,15 +64,15 @@ v3d resolves settings using standard cli.style precedence order (highest to lowe
 3. Project manifest (./vault3d.toml or ./.v3d/config.toml)
 4. Global user config (~/.config/vault3d/config.toml, populated via v3d login)
 
-Usage Guide
+## Usage Guide
 
 
 1. Authenticate with Vault3D
 
-bash
+```bash
 # Authenticate using a scoped CLI/MCP token issued from the Grit Web Portal
 v3d login --host https://vault.example.com --token v3d_pat_xxxxxxxxxxxx
-請謹慎使用程式碼。
+```
 
 2. Workflow A: 3D Asset Versioning (Artist / DCC Repository)
 
@@ -126,7 +126,7 @@ v3d install-hooks
 
 Example vault3d.toml Committed in Your Game Repo
 
-toml
+```toml
 [remote]
 host = "https://vault.example.com"
 namespace = "o/baryon-studio/mecha-game"
@@ -145,7 +145,7 @@ category = "texture"
 path_prefix = "characters/hero/textures/"
 ref = "main"
 dest = "textures/hero/"
-請謹慎使用程式碼。
+```
 (Ensure v3d-assets/ is added to your game repo's .gitignore, while vault3d.toml and vault3d.lock are committed to Git.)
 
 Command Reference
