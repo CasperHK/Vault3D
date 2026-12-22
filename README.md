@@ -19,6 +19,7 @@ Vault3D combines a standalone binary sync protocol (`add`, `edit`, `delete`, `pu
 * **AI-Ready via Model Context Protocol (MCP):** Exposes `/mcp/v1` endpoints so AI agents can query 3D telemetry (polycounts, bounding boxes, material slots), acquire pessimistic locks, checkout files for headless Blender editing, and commit generated assets with full provenance.
 * **Semantic & Geometric Search (`pgvector`):** Automatically extracts structural 3D `JSONB` metadata and multi-angle thumbnail embeddings on commit, enabling natural-language queries (e.g., *"sci-fi crate under 5k tris with PBR textures"*).
 * **Safe AI Branch Isolation:** Restricts AI agent API tokens to `ai/{agent}/{task}` branches by default so human artists can visually review 3D diffs in the **React** + **Three.js (`WebGPURenderer`)** web UI before merging to `main`.
+* **Zero-Bloat Game Repo Integration:** Keep heavy 3D binaries out of your game's Git history. Simply declare your Vault3D server host, model paths, and pinned revisions in a lightweight vault3d.toml manifest—Vault3D automatically resolves, verifies, and hydrates the required models into your project's v3d-assets/ folder on Git checkout, build, or CI runs.
 
 ---
 
