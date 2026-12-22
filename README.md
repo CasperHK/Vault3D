@@ -6,6 +6,9 @@
 
 Vault3D combines a standalone binary sync protocol (`add`, `edit`, `delete`, `push`, `pull`, `lock`) with a native **Model Context Protocol (MCP)** interface—allowing both human 3D artists and autonomous AI agents (OpenCode, Claude, Blender `bpy` pipelines) to semantically search, inspect, generate, and version large 3D models without Git LFS bloat.
 
+
+![Interface](./assets/interface.jpg)
+
 ---
 
 ## Key Capabilities
